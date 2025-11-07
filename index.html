@@ -1,55 +1,602 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Web App</title> 
-    <link rel="stylesheet" href="assets/styles.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio | Choo Ying Fong (Jonathan)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>
+        /* CSS Variables for easy theme adjustments */
+        :root {
+            --primary-color: #1a1a1a;
+            --secondary-color: #6c757d;
+            --accent-color: #4caf50;
+            --light-bg-color: #f8f9fa;
+            --white: #ffffff;
+            --border-radius: 0.5rem;
+            --transition-speed: 0.3s;
+            font-size: 100%;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Lato", sans-serif;
+            line-height: 1.6;
+            color: var(--primary-color);
+            background-color: var(--white);
+            scroll-behavior: smooth;
+        }
+
+        .section-padding {
+            padding: 5rem 1.25rem;
+            max-width: 75rem;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3.75rem;
+            color: var(--primary-color);
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0.9375rem 1.25rem;
+            background-color: var(--white);
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav a {
+            margin: 0 0.9375rem;
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 600;
+            transition: color var(--transition-speed);
+        }
+
+        nav a:hover {
+            color: var(--accent-color);
+        }
+
+        /* --- 1. LANDING SECTION --- */
+        #landing {
+            min-height: 80dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background-color: var(--light-bg-color);
+            border-radius: 0 0 2rem 2rem;
+        }
+
+        .landing-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.25rem;
+            padding: 2.5rem;
+        }
+
+        .profile-pic-large {
+            width: 9.375rem;
+            height: 9.375rem;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 0.25rem solid var(--primary-color);
+            margin-bottom: 0.625rem;
+        }
+
+        .landing-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+        }
+
+        .landing-content p {
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+            margin-bottom: 1.25rem;
+        }
+
+        .cta-group a {
+            display: inline-block;
+            padding: 0.625rem 1.5625rem;
+            margin: 0 0.625rem;
+            text-decoration: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            transition: all var(--transition-speed);
+            border: 0.125rem solid var(--primary-color);
+        }
+
+        .primary-cta {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .primary-cta:hover {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.2);
+        }
+
+        .secondary-cta {
+            background-color: var(--white);
+            color: var(--primary-color);
+        }
+
+        .secondary-cta:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        /* --- 2. ABOUT ME SECTION --- */
+        #about {
+            background-color: var(--white);
+        }
+
+        .about-grid {
+            display: flex;
+            gap: 2.5rem;
+            align-items: flex-start;
+        }
+
+        .about-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            max-width: 18.75rem;
+            border-radius: var(--border-radius);
+        }
+
+        .about-text {
+            flex: 2;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            font-weight: lighter;
+            font-style: italic;
+            margin-bottom: 0.9375rem;
+        }
+
+        .info-card-container {
+            display: flex;
+            gap: 1.25rem;
+            margin: 1.5625rem 0;
+        }
+
+        .info-card {
+            flex: 1;
+            padding: 1.25rem;
+            border: 0.0625rem solid #ddd;
+            border-radius: var(--border-radius);
+            text-align: center;
+            background-color: var(--light-bg-color);
+            box-shadow: 0 0.125rem 0.3125rem rgba(0, 0, 0, 0.05);
+        }
+
+        .info-card h4 {
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            margin-bottom: 0.3125rem;
+        }
+
+        /* --- 3. EXPERIENCE SECTION --- */
+        #experience {
+            background-color: var(--light-bg-color);
+        }
+
+        .experience-container {
+            display: flex;
+            gap: 2.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .experience-card {
+            flex: 1;
+            min-width: 18.75rem;
+            padding: 1.875rem;
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: 0 0.25rem 0.625rem rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .experience-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5625rem;
+            border-bottom: 0.125rem solid var(--accent-color);
+            padding-bottom: 0.625rem;
+            display: inline-block;
+        }
+
+        .skill-list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            text-align: left;
+            margin-top: 0.9375rem;
+        }
+
+        .skill-list li {
+            width: calc(50% - 0.625rem);
+            margin-bottom: 0.9375rem;
+            font-weight: 400;
+            display: flex;
+            align-items: center;
+        }
+
+        .skill-list li::before {
+            content: "•";
+            color: var(--accent-color);
+            font-size: 1.2rem;
+            margin-right: 0.625rem;
+        }
+
+        /* --- 4. PROJECTS SECTION --- */
+        .projects-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.875rem;
+            justify-content: center;
+        }
+
+        .project-card {
+            flex-basis: calc(33.333% - 1.25rem);
+            min-width: 17.5rem;
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: 0 0.25rem 0.9375rem rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform var(--transition-speed);
+        }
+
+        .project-card:hover {
+            transform: translateY(-0.3125rem);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 12.5rem;
+            background-color: var(--light-bg-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+        }
+
+        .project-details {
+            padding: 1.25rem;
+        }
+
+        .project-details h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.625rem;
+            text-align: left;
+        }
+
+        .project-details p {
+            color: var(--secondary-color);
+            margin-bottom: 0.9375rem;
+            font-size: 0.95rem;
+        }
+
+        .project-links a {
+            display: inline-block;
+            margin-right: 0.9375rem;
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* --- 5. CONTACT ME SECTION --- */
+        #contact {
+            text-align: center;
+            background-color: var(--light-bg-color);
+        }
+
+        #contact p {
+            font-size: 1.2rem;
+            margin-bottom: 1.875rem;
+            color: var(--secondary-color);
+        }
+
+        .contact-links a {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.75rem 1.5625rem;
+            margin: 0 0.9375rem;
+            border: 0.125rem solid var(--primary-color);
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 600;
+            transition: all var(--transition-speed);
+        }
+
+        .contact-links a:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .contact-links a span {
+            margin-right: 0.625rem;
+            font-size: 1.2rem;
+        }
+
+        /* --- 6. FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 1.25rem;
+            border-top: 0.0625rem solid #eee;
+            background-color: var(--white);
+        }
+
+        .footer-nav a {
+            margin: 0 0.625rem;
+            color: var(--secondary-color);
+            text-decoration: none;
+            transition: color var(--transition-speed);
+        }
+
+        .footer-nav a:hover {
+            color: var(--accent-color);
+        }
+
+        .copyright {
+            margin-top: 0.625rem;
+            font-size: 0.8rem;
+            color: var(--secondary-color);
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 56.25rem) {
+            h2 {
+                font-size: 2rem;
+            }
+
+            .about-grid {
+                flex-direction: column;
+            }
+
+            .about-image {
+                margin-bottom: 1.875rem;
+            }
+
+            .info-card-container {
+                flex-direction: column;
+            }
+
+            .experience-container {
+                flex-direction: column;
+            }
+
+            .skill-list li {
+                width: 100%;
+            }
+
+            .projects-grid {
+                gap: 1.25rem;
+            }
+
+            .project-card {
+                flex-basis: 100%;
+            }
+        }
+
+        @media (max-width: 37.5rem) {
+            .section-padding {
+                padding: 3.125rem 0.9375rem;
+            }
+
+            nav {
+                flex-wrap: wrap;
+            }
+
+            .landing-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .cta-group {
+                display: flex;
+                flex-direction: column;
+                gap: 0.625rem;
+            }
+
+            .cta-group a {
+                margin: 0;
+                width: 100%;
+            }
+
+            .contact-links a {
+                margin: 0.3125rem;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    <header>
-        <h1>Hello, Welcome to the Git App!</h1>
-        <nav>
-            <a href="#landing">Home</a>
-            <a href="#about">About</a>
-            <a href="experience">Experience</a>
-            <a href="projects">Projects</a>
-            <a href="contacts">Contact</a>
-        </nav>
-    </header>
-
-    <main>
-        <p>This is the landing page for my simple web application.</p>
-        <p>Using this project, I apply the essential skills of using of Git commands.</p>
-    </main>
-
-    <!-- Start of Landing Section --> 
-    <section>
-        <div>
-            <!-- Create a placeholder for profile image --> 
-             <img 
-                src="https://placehold.co/200x200/000000/FFFFFF?text=JD" 
-                alt="Profile Picture Placeholder"
-            >
-            <!-- NAme eand Designation -->
-             <p>
-                Hello, I&apos;m 
-             </p>
-             <h1>
-                Jonathan Choo
-             </h1>
-             <p>
-                Jr Fullstack Developer | Mid career Professional
-            </p>
-            <div>
-                 <a href="#contact">Contact Me</a>
-                 <a href="#">Download CV</a>
-             </div>
+    <!-- Navigation -->
+    <nav>
+        <a href="#landing">Home</a>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+    <!-- Landing Section -->
+    <section id="landing" class="section-padding">
+        <div class="landing-content">
+            <img src="Choo Ying Fong.jpg" alt="Profile Picture Placeholder" class="profile-pic-large" />
+            <p>Hello, I&apos;m</p>
+            <h1>Choo Ying Fong (Jonathan)</h1>
+            <p>Project Manager | Transaction Banking Specialist | Emerging Fullstack Developer</p>
+            <div class="cta-group">
+                <a href="#contact" class="secondary-cta">Contact Me</a>
+                <a href="#" class="primary-cta">Download CV</a>
+            </div>
         </div>
     </section>
-
+    <!-- About Me Section -->
+    <section id="about" class="section-padding">
+        <h2>About Me</h2>
+        <div class="about-grid">
+            <div class="about-image">
+                <img src="Choo Ying Fong (Full body photo).jpg" alt="Portrait" />
+            </div>
+            <div class="about-text">
+                <h3>"Strategic Project Manager evolving into fullstack development—combining business acumen with modern
+                    tech
+                    skills."</h3>
+                <p>
+                    Accomplished <strong>project management professional</strong> with over <strong>18 years of global
+                        experience</strong> in financial services, transaction banking, and digital payments. Proven
+                    track record leading high-impact regulatory and innovation initiatives, including the
+                    <strong>end-to-end IBOR transition at DBS Bank</strong>, and supporting deal closures exceeding
+                    <strong>USD 500 million</strong> through sophisticated RFP/RFI management. Currently based in
+                    Singapore and available for immediate engagement.
+                </p>
+                <div class="info-card-container">
+                    <div class="info-card">
+                        <h4>18+ Years</h4>
+                        <p>Financial Services & Project Manager</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>PMP®, PRINCE2®, Certified Scrum Master</h4>
+                        <p>Certified Project Manager</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>Fullstack Bootcamp</h4>
+                        <p>SkillsFuture SCTP</p>
+                    </div>
+                </div>
+                <p>
+                    Proactively seeking opportunities to apply emerging fullstack development skills in real-world
+                    settings. Skilled in <strong>cross-functional team leadership, strategic communications,</strong>
+                    and translating complex regulatory requirements into clear, measurable outcomes. Expertise in
+                    transaction banking (cash, liquidity, trade), RFP/RFI management, and data-driven decision-making.
+                    Combines strategic business thinking with newly acquired technical capabilities (HTML5, CSS3,
+                    JavaScript) to drive innovation, solve complex problems, and deliver value across both
+                    Project Manager and emerging tech-focused roles.
+                </p>
+            </div>
+        </div>
+    </section>
+    <!-- Experience Section -->
+    <section id="experience" class="section-padding">
+        <h2>Skills & Competencies</h2>
+        <div class="experience-container">
+            <div class="experience-card">
+                <h3>Project & Process</h3>
+                <ul class="skill-list">
+                    <li>Project Management (PMP, Scrum, PRINCE2)</li>
+                    <li>Regulatory & Change Management</li>
+                    <li>Stakeholder Engagement</li>
+                    <li>Process Improvement & Governance</li>
+                    <li>Cross-functional Team Leadership</li>
+                    <li>Executive Communications</li>
+                </ul>
+            </div>
+            <div class="experience-card">
+                <h3>Technical & Analytical</h3>
+                <ul class="skill-list">
+                    <li>Data Analysis (Python, SQL)</li>
+                    <li>Tableau, Power BI</li>
+                    <li>Microsoft Office Suite</li>
+                    <li>RFP/RFI Management</li>
+                    <li>Transaction Banking Domain</li>
+                    <li>Client Solutions & Sales Enablement</li>
+                </ul>
+            </div>
+            <div class="experience-card">
+                <h3>Fullstack Development</h3>
+                <ul class="skill-list">
+                    <li>HTML5</li>
+                    <li>CSS3 (and Bootstrap)</li>
+                    <li>JavaScript</li>
+                    <li>Version Control (Git, GitHub)</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    <!-- Projects Section -->
+    <section id="projects" class="section-padding">
+        <h2>Key Achievements</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-image">IBOR Transition</div>
+                <div class="project-details">
+                    <h3>IBOR Transition - DBS Bank</h3>
+                    <p>
+                        Successfully led end-to-end multi-year regulatory project impacting multiple business units.
+                        Achieved 100% milestone completion within timeline and budget; coordinated diverse stakeholders
+                        (Risk, Legal, Product, Tech); designed communication framework achieving 100% training
+                        completion across organization.
+                    </p>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-image">RFP/RFI Leadership</div>
+                <div class="project-details">
+                    <h3>High-Value RFP/RFI Management - Standard Chartered Bank</h3>
+                    <p>
+                        Delivered over 50 high-value RFPs and RFIs supporting closure of complex multinational deals
+                        totaling USD 500M+. Managed proposal strategy for top-tier clients across transaction banking
+                        and financial services; spearheaded knowledge management initiatives.
+                    </p>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-image">Cash Management Sales</div>
+                <div class="project-details">
+                    <h3>Cash Management Excellence - Maybank</h3>
+                    <p>
+                        Achieved top sales performer status for SGD deposit products, growing managed deposits by SGD
+                        80M+ across shipping, commodities, construction, and SME segments in single year. Led impactful
+                        product presentations and enhanced sales delivery effectiveness.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding">
+        <h2>Contact Me</h2>
+        <p>Let's connect! Exploring opportunities in project management, fintech, fullstack development, and data-driven
+            roles.</p>
+        <div class="contact-links">
+            <a href="mailto:Yunf3ng@yahoo.com"><span>📧</span> Email Me</a>
+            <a href="https://www.linkedin.com/in/jonathanchooyingfong"><span>🔗</span> LinkedIn Profile</a>
+        </div>
+    </section>
+    <!-- Footer -->
     <footer>
-        <p>&copy; 2025 Git Tutorial Project</p>
+        <div class="footer-nav">
+            <a href="#about">About</a>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <p class="copyright">&copy; 2025 Choo Ying Fong. All rights reserved.</p>
     </footer>
 </body>
+
 </html>
